@@ -2,11 +2,13 @@
 
 import pandas as pd
 
+from life_expectancy.region import Region
+
 COMBINED_COLUMN = "unit,sex,age,geo\\time"
 
 
-def clean_data(life_data: pd.DataFrame, country: str = "PT") -> pd.DataFrame:
-    """Cleaning and filtering life expectancy data for a specific country."""
+def clean_data(life_data: pd.DataFrame, country: Region = Region.PT) -> pd.DataFrame:
+    """Cleaning and filtering life expectancy data for a specific region."""
     # Unpivoting the data to long format
     life_data_long = pd.melt(life_data, id_vars=[COMBINED_COLUMN], var_name="year")
 
@@ -28,6 +30,6 @@ def clean_data(life_data: pd.DataFrame, country: str = "PT") -> pd.DataFrame:
     life_data_long = life_data_long.dropna(subset=["value"])
 
     # Filtering the data in which the "region" is the chosen country
-    life_data_long_country = life_data_long[life_data_long["region"] == country]
+    life_data_long_country = life_data_long[life_data_long["region"] == country.value]
 
     return life_data_long_country

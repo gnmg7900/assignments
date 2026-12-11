@@ -6,6 +6,7 @@ import pandas as pd
 
 from life_expectancy.cleaning import clean_data
 from life_expectancy.data_io import load_data, save_data
+from life_expectancy.region import Region
 
 
 def main() -> pd.DataFrame:
@@ -13,8 +14,9 @@ def main() -> pd.DataFrame:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--country",
-        default="PT",
-        help="Country code to filter the life expectancy data",
+        type=Region,
+        default=Region.PT,
+        help="Region code to filter the life expectancy data (e.g. PT)",
     )
     args = parser.parse_args()
 
