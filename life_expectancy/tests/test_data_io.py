@@ -5,6 +5,7 @@ from unittest.mock import Mock
 import pandas as pd
 
 from life_expectancy import data_io
+from life_expectancy.region import Region
 
 
 def test_load_data(monkeypatch):
@@ -26,7 +27,7 @@ def test_save_data(monkeypatch, tmp_path):
     monkeypatch.setattr(pd.DataFrame, "to_csv", to_csv)
     data = pd.DataFrame({"region": ["PT"]})
 
-    data_io.save_data(data)
+    data_io.save_data(data, Region.PT)
 
     to_csv.assert_called_once_with(
         tmp_path / "pt_life_expectancy.csv", index=False
