@@ -12,3 +12,5 @@ def test_actual_countries():
     assert Region.EU28 not in countries
     assert Region.EFTA not in countries
     assert Region.EA19 not in countries
+    assert Region.DE_TOT not in countries
+    assert Region.FX not in countries

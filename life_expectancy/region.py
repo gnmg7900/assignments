@@ -66,8 +66,9 @@ class Region(Enum):
 
     @classmethod
     def actual_countries(cls) -> List["Region"]:
-        """Return only the regions that are countries, not groups of countries."""
-        aggregates = {
+        """Return countries, excluding aggregates and territorial entries."""
+        non_countries = {
+            cls.DE_TOT,
             cls.EA18,
             cls.EA19,
             cls.EEA30_2007,
@@ -76,5 +77,6 @@ class Region(Enum):
             cls.EU27_2007,
             cls.EU27_2020,
             cls.EU28,
+            cls.FX,
         }
-        return [region for region in cls if region not in aggregates]
+        return [region for region in cls if region not in non_countries]

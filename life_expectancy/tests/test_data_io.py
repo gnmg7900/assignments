@@ -3,6 +3,7 @@
 from unittest.mock import Mock
 
 import pandas as pd
+import pytest
 
 from life_expectancy import data_io
 from life_expectancy.region import Region
@@ -18,6 +19,27 @@ def test_load_data(monkeypatch):
 
     assert result is expected
     read_csv.assert_called_once_with(data_io.INPUT_FILE, sep="\t")
+
+
+def test_load_json_data(monkeypatch, tmp_path):
+    """Load a JSON file using pandas."""
+    input_file = tmp_path / "life_expectancy.json"
+    expected = pd.DataFrame({"country": ["PT"]})
+    read_json = Mock(return_value=expected)
+    monkeypatch.setattr(data_io.pd, "read_json", read_json)
+
+    result = data_io.load_data(input_file)
+
+    assert result is expected
+    read_json.assert_called_once_with(input_file)
+
+
+def test_load_data_rejects_unsupported_format(tmp_path):
+    """Reject input files with an unsupported extension."""
+    input_file = tmp_path / "life_expectancy.csv"
+
+    with pytest.raises(ValueError, match="Unsupported input file format"):
+        data_io.load_data(input_file)
 
 
 def test_save_data(monkeypatch, tmp_path):
